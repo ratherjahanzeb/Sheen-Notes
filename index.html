@@ -1,0 +1,830 @@
+```html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="SHEEN Notes — A quiet space for your thoughts. A beautifully crafted Android notes app inspired by Kashmir.">
+  <title>SHEEN Notes — A quiet space for your thoughts</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #fffefa;
+      --text: #202720;
+      --muted: #777c72;
+      --accent: #526e61;
+      --accent-light: #e5ebe5;
+      --border: rgba(45,60,49,.12);
+      --shadow: 0 24px 70px rgba(40,53,43,.09);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #151a18;
+      --surface: #202723;
+      --text: #edf0e9;
+      --muted: #a0aaa0;
+      --accent: #a6c5ae;
+      --accent-light: #293b30;
+      --border: rgba(255,255,255,.1);
+      --shadow: 0 24px 70px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      transition: background .3s, color .3s;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 21px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .theme-btn, .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .menu-btn { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 100px;
+      padding: 14px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .2s, background .2s;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #405b4c; }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+      padding: 90px 0 100px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(52px, 6.3vw, 82px);
+      line-height: 1.08;
+      font-weight: 500;
+      letter-spacing: -3px;
+      max-width: 600px;
+    }
+
+    h1 em { color: var(--accent); font-weight: 500; }
+
+    .hero-description {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+      max-width: 430px;
+      margin: 26px 0 34px;
+    }
+
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-note {
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-circle {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #dce7dc, #b9cdbd);
+      opacity: .75;
+    }
+
+    [data-theme="dark"] .visual-circle {
+      background: linear-gradient(145deg, #344c3d, #26372d);
+    }
+
+    .visual-card {
+      position: relative;
+      width: 270px;
+      min-height: 340px;
+      padding: 27px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      transform: rotate(-5deg);
+    }
+
+    .visual-card small {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .visual-card h3 {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 28px 0 16px;
+    }
+
+    .visual-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .visual-card .line {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .visual-card .tiny { font-size: 10px; color: var(--accent); }
+
+    .floating-label {
+      position: absolute;
+      right: 0;
+      bottom: 55px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 13px 17px;
+      border-radius: 13px;
+      font-size: 11px;
+      box-shadow: var(--shadow);
+      transform: rotate(3deg);
+    }
+
+    section { padding: 105px 0; }
+
+    .section-heading {
+      max-width: 570px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 53px);
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .features {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .feature-card {
+      padding: 30px;
+      min-height: 215px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 19px;
+      margin-bottom: 25px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .gallery-section { overflow: hidden; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+      align-items: start;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .gallery-item:nth-child(even) { margin-top: 35px; }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      border-radius: 11px;
+      aspect-ratio: 9 / 17;
+      object-fit: cover;
+      background: var(--accent-light);
+      transition: transform .4s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.025); }
+
+    .gallery-caption {
+      padding: 14px 7px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .philosophy {
+      background: var(--accent-light);
+      text-align: center;
+    }
+
+    .philosophy .eyebrow { justify-content: center; }
+
+    .philosophy .eyebrow::after {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .philosophy h2 {
+      max-width: 750px;
+      margin: auto;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: 1.25;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+    }
+
+    .philosophy h2 em { color: var(--accent); }
+
+    .philosophy p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 23px auto 0;
+      max-width: 460px;
+      line-height: 1.9;
+    }
+
+    .download-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 75px 30px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .download-card::before,
+    .download-card::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      opacity: .65;
+    }
+
+    .download-card::before { top: -130px; left: -80px; }
+    .download-card::after { bottom: -150px; right: -70px; }
+
+    .download-content { position: relative; z-index: 1; }
+
+    .download-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 500;
+      letter-spacing: -1.5px;
+    }
+
+    .download-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 17px auto 27px;
+      line-height: 1.8;
+      max-width: 400px;
+    }
+
+    .download-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 17px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-copy { color: var(--muted); font-size: 11px; }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 0 60px;
+        gap: 25px;
+      }
+
+      .hero-visual { min-height: 390px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .gallery-item:nth-child(even) { margin-top: 25px; }
+      section { padding: 75px 0; }
+    }
+
+    @media (max-width: 600px) {
+      .container, .nav-inner { width: calc(100% - 36px); }
+      nav { height: 68px; }
+      .menu-btn { display: grid; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 23px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      .nav-links.open { display: flex; }
+      h1 { font-size: 57px; letter-spacing: -2.5px; }
+      .hero { padding-top: 65px; }
+      .hero-visual { min-height: 355px; }
+      .visual-circle { width: 300px; height: 300px; }
+      .visual-card { width: 240px; min-height: 300px; }
+      .floating-label { right: 0; bottom: 30px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .section-heading { margin-bottom: 35px; }
+      .gallery { gap: 10px; }
+      .gallery-item { padding: 6px; border-radius: 13px; }
+      .gallery-item img { border-radius: 8px; }
+      .gallery-caption { font-size: 10px; }
+      .download-card { padding: 65px 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">S</span>
+        SHEEN Notes
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#philosophy">Our approach</a>
+        <a href="#download">Download</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle colour theme">☾</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-content reveal">
+          <div class="eyebrow">A little space for everything</div>
+          <h1>Your thoughts deserve a <em>beautiful</em> place.</h1>
+          <p class="hero-description">
+            Meet SHEEN Notes. A thoughtfully designed notes app that brings
+            simplicity, elegance and a little calm to your everyday thoughts.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary"
+               href="https://github.com/ratherjahanzeb/Sheen-Notes/releases/download/V1.0.1/SHEEN.Notes.apk">
+              ↓ &nbsp; Download app
+            </a>
+            <a class="btn btn-outline"
+               href="https://github.com/ratherjahanzeb/Sheen-Notes">
+              Explore GitHub ↗
+            </a>
+          </div>
+
+          <div class="hero-note">Made with care. Inspired by Kashmir.</div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-circle"></div>
+          <div class="visual-card">
+            <small>A thought, preserved</small>
+            <h3>The art of slowing down.</h3>
+            <p>
+              Sometimes, the best ideas arrive quietly.
+              Give them somewhere to stay. Somewhere
+              simple, peaceful and entirely yours.
+            </p>
+            <div class="line"></div>
+            <div class="tiny">MONDAY · 09:42 AM</div>
+          </div>
+          <div class="floating-label">✦ &nbsp; Your little corner of calm</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Thoughtfully made</div>
+          <h2>Everything you need. Nothing you don't.</h2>
+          <p>
+            A focused writing experience built around the things that
+            actually matter: your ideas, your words and your time.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">✎</div>
+            <h3>Effortless writing</h3>
+            <p>Capture ideas, write notes and organise your thoughts in a clean, comfortable editor.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⌕</div>
+            <h3>Find anything</h3>
+            <p>Search through your notes and get back to the things that matter, without the clutter.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">◐</div>
+            <h3>Beautiful themes</h3>
+            <p>Enjoy a carefully considered interface with light and dark appearances.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">▤</div>
+            <h3>Rich text</h3>
+            <p>Give your thoughts structure and personality with rich-text formatting.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⌁</div>
+            <h3>Offline first</h3>
+            <p>Your notes stay available locally, so you can write even without an internet connection.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">❄</div>
+            <h3>Made with intention</h3>
+            <p>A distinctive Kashmir-inspired visual identity, designed to make everyday writing feel special.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="preview">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">A closer look</div>
+          <h2>Simple on the surface. Thoughtful underneath.</h2>
+          <p>
+            Take a look inside SHEEN Notes and discover an interface
+            designed to stay out of your way.
+          </p>
+        </div>
+
+        <div class="gallery">
+          <div class="gallery-item reveal">
+            <img src="https://github.com/user-attachments/assets/afec8c05-6c79-4427-80cb-5b0cc87cf043" alt="SHEEN Notes app screenshot 1" loading="lazy">
+            <div class="gallery-caption">Your notes, organised.</div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://github.com/user-attachments/assets/7bb9357d-6603-4d42-8356-03a4b60e44f1" alt="SHEEN Notes app screenshot 2" loading="lazy">
+            <div class="gallery-caption">A comfortable editor.</div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://github.com/user-attachments/assets/aab6a65a-5937-4112-929e-46e52953a290" alt="SHEEN Notes app screenshot 3" loading="lazy">
+            <div class="gallery-caption">Details that matter.</div>
+          </div>
+
+          <div class="gallery-item reveal">
+            <img src="https://github.com/user-attachments/assets/1f7862d5-23a3-4c0b-ac2a-b9bc0bba6e34" alt="SHEEN Notes app screenshot 4" loading="lazy">
+            <div class="gallery-caption">Your own writing space.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="philosophy" id="philosophy">
+      <div class="container reveal">
+        <div class="eyebrow">The idea behind SHEEN</div>
+        <h2>Less noise. More room for <em>thought.</em></h2>
+        <p>
+          Inspired by the stillness and beauty of Kashmir,
+          SHEEN Notes is built around a simple idea:
+          technology should make life feel lighter, not louder.
+        </p>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-content">
+            <div class="eyebrow" style="justify-content:center">Your next favourite app</div>
+            <h2>Make space for your thoughts.</h2>
+            <p>
+              Download SHEEN Notes and give your ideas a place
+              to live. Simple, beautiful and always within reach.
+            </p>
+
+            <a class="btn btn-primary"
+               href="https://github.com/ratherjahanzeb/Sheen-Notes/releases/download/V1.0.1/SHEEN.Notes.apk">
+              ↓ &nbsp; Get SHEEN Notes
+            </a>
+
+            <div class="download-meta">Android · Version 1.0.1 · APK</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © <span id="year"></span> SHEEN Notes. Made with intention.
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/ratherjahanzeb/Sheen-Notes">GitHub</a>
+        <a href="https://github.com/ratherjahanzeb/Sheen-Notes/releases">Releases</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    // Theme
+    const savedTheme = localStorage.getItem("sheen-theme");
+    if (savedTheme) {
+      root.setAttribute("data-theme", savedTheme);
+    }
+
+    function updateThemeIcon() {
+      const dark = root.getAttribute("data-theme") === "dark";
+      themeToggle.textContent = dark ? "☀" : "☾";
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", () => {
+      const dark = root.getAttribute("data-theme") === "dark";
+      const next = dark ? "light" : "dark";
+
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("sheen-theme", next);
+      updateThemeIcon();
+    });
+
+    // Mobile navigation
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+```
