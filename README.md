@@ -26,4 +26,4 @@ _📌Sheen Notes features a minimal winter aesthetic, offline storage, rich text
 ✨​Fluid Animations: Smooth transitions that seamlessly expand note cards from the grid into the full editor screen.
 
 
-
+🌐**Website** **https://ratherjahanzeb.github.io/Sheen-Notes/**
