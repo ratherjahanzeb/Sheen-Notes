@@ -12,45 +12,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-
-/* FIX: Mobile hero section overlap */
-@media (max-width: 620px) {
-  .hero-content {
-    position: relative;
-    z-index: 5;
-  }
-
-  .hero-actions {
-    position: relative;
-    z-index: 10;
-    margin-bottom: 25px;
-  }
-
-  .hero-visual {
-    position: relative;
-    z-index: 1;
-    min-height: 410px;
-    transform: scale(0.82);
-    transform-origin: top center;
-    margin-top: 55px;
-    margin-bottom: 0;
-  }
-}
 <style>
 :root {
-  --bg:#100d1d;
-  --surface:rgba(255,255,255,.075);
-  --surface2:rgba(255,255,255,.12);
-  --border:rgba(221,196,255,.18);
-  --text:#f8f5ff;
-  --muted:#b9b0ca;
-  --purple:#bd79ff;
-  --pink:#e0b8ff;
-  --font:"DM Sans",sans-serif;
+  --bg: #100d1d;
+  --surface: rgba(255,255,255,.075);
+  --border: rgba(221,196,255,.18);
+  --text: #f8f5ff;
+  --muted: #b9b0ca;
+  --purple: #bd79ff;
+  --pink: #e0b8ff;
+  --font: "DM Sans", sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
   background:
     radial-gradient(ellipse at 80% 10%,rgba(137,69,208,.27),transparent 34rem),
     radial-gradient(ellipse at 5% 60%,rgba(94,43,160,.2),transparent 30rem),
@@ -59,205 +40,859 @@ body{
   font-family:var(--font);
   overflow-x:hidden;
 }
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
-svg{display:block}
-.glass{
+
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+svg { display:block; }
+
+.wrap {
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+}
+
+.glass {
   background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
   border:1px solid var(--border);
   box-shadow:0 22px 70px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.1);
   backdrop-filter:blur(22px);
   -webkit-backdrop-filter:blur(22px);
 }
-header{
-  height:78px;position:sticky;top:0;z-index:50;
-  background:rgba(16,13,29,.78);
+
+/* NAVIGATION */
+
+header {
+  height:78px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(16,13,29,.82);
   border-bottom:1px solid rgba(255,255,255,.07);
   backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
 }
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800;letter-spacing:-.7px}
-.brand-logo{width:39px;height:39px;flex-shrink:0}
-.brand span b{font-weight:500;color:#d5b0ff}
-.navlinks{display:flex;gap:32px;color:#d0c8dc;font-size:13px;font-weight:600}
-.navlinks a:hover,.footer-links a:hover{color:var(--pink)}
-.button{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:13px 20px;border-radius:12px;font-size:13px;font-weight:700;
-  color:#190d29;background:linear-gradient(135deg,#e2c4ff,#ad65ed);
+
+.nav {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.7px;
+}
+
+.brand-logo {
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+}
+
+.brand span b {
+  font-weight:500;
+  color:#d5b0ff;
+}
+
+.navlinks {
+  display:flex;
+  gap:32px;
+  color:#d0c8dc;
+  font-size:13px;
+  font-weight:600;
+}
+
+.navlinks a:hover,
+.footer-links a:hover {
+  color:var(--pink);
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:14px 20px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  color:#190d29;
+  background:linear-gradient(135deg,#e2c4ff,#ad65ed);
   box-shadow:0 8px 28px rgba(177,104,238,.25);
   transition:.2s;
 }
-.button:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.button.secondary{color:var(--text);background:rgba(255,255,255,.055);border:1px solid var(--border);box-shadow:none}
-.nav-cta{padding:11px 17px;font-size:12px}
-.menu{display:none;background:none;border:1px solid var(--border);color:white;border-radius:10px;width:40px;height:40px;font-size:21px}
-.hero{
-  min-height:650px;display:grid;grid-template-columns:1fr 1fr;
-  gap:35px;align-items:center;padding:75px 0 85px;
+
+.button:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.1);
 }
-.pill{
-  display:inline-flex;align-items:center;gap:8px;
+
+.button.secondary {
+  color:var(--text);
+  background:rgba(255,255,255,.055);
+  border:1px solid var(--border);
+  box-shadow:none;
+}
+
+.nav-cta {
+  padding:11px 17px;
+  font-size:12px;
+}
+
+.menu {
+  display:none;
+  background:none;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:10px;
+  width:42px;
+  height:42px;
+  font-size:21px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+  padding:75px 0 85px;
+}
+
+.pill {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
   border:1px solid rgba(209,165,255,.25);
-  background:rgba(187,126,255,.11);color:#e4c9ff;
-  border-radius:100px;padding:9px 15px;font-size:11px;font-weight:700;margin-bottom:25px;
+  background:rgba(187,126,255,.11);
+  color:#e4c9ff;
+  border-radius:100px;
+  padding:10px 16px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:25px;
 }
-.pill svg{width:15px;height:15px}
-h1{font-size:clamp(52px,6.3vw,79px);line-height:1.04;letter-spacing:-.075em;font-weight:800;max-width:590px}
-.gradient-text{
+
+.pill svg {
+  width:16px;
+  height:16px;
+}
+
+h1 {
+  font-size:clamp(52px,6.3vw,79px);
+  line-height:1.04;
+  letter-spacing:-.075em;
+  font-weight:800;
+  max-width:590px;
+}
+
+.gradient-text {
   background:linear-gradient(100deg,#f0d9ff,#b96aff 72%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.hero-copy{max-width:470px;margin-top:25px;color:var(--muted);font-size:15px;line-height:1.85}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero-visual{min-height:490px;position:relative;display:grid;place-items:center}
-.orb{
-  position:absolute;width:360px;height:360px;border-radius:50%;
+
+.hero-copy {
+  max-width:470px;
+  margin-top:25px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.85;
+}
+
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
+}
+
+/* PHONE MOCKUPS */
+
+.hero-visual {
+  min-height:490px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.orb {
+  position:absolute;
+  width:360px;
+  height:360px;
+  border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#e0baff,#9c4ee4 40%,#54239b 72%,transparent 73%);
-  filter:blur(1px);opacity:.7;
+  filter:blur(1px);
+  opacity:.7;
 }
-.orb:after{content:"";position:absolute;inset:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
-.phone{
-  position:absolute;width:235px;padding:9px;border-radius:34px;
+
+.orb:after {
+  content:"";
+  position:absolute;
+  inset:28px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+}
+
+.phone {
+  position:absolute;
+  width:235px;
+  padding:9px;
+  border-radius:34px;
   background:linear-gradient(145deg,#8b8799,#211d2c 24%,#090811 70%,#777184);
   border:1px solid rgba(255,255,255,.5);
   box-shadow:0 28px 70px rgba(0,0,0,.55);
 }
-.phone.one{transform:rotate(-8deg) translate(-58px,0);z-index:2}
-.phone.two{transform:rotate(8deg) translate(100px,25px) scale(.91);z-index:1}
-.phone-screen{
-  min-height:420px;border-radius:26px;overflow:hidden;
-  background:linear-gradient(160deg,#211b31,#0c0b13 75%);padding:17px 13px;
+
+.phone.one {
+  transform:rotate(-8deg) translate(-58px,0);
+  z-index:2;
 }
-.status{display:flex;justify-content:space-between;font-size:9px;color:#eee;margin-bottom:20px}
-.phone-title{font-size:17px;font-weight:800;margin-bottom:17px}
-.tabs{display:flex;gap:7px;margin-bottom:14px}
-.tabs span{padding:6px 10px;border-radius:30px;background:rgba(255,255,255,.07);color:#cfc6dd;font-size:8px}
-.tabs span:first-child{background:#a65bea;color:white}
-.note{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.075);border-radius:12px;padding:12px 10px;margin-bottom:9px}
-.note strong{display:block;font-size:10px;margin-bottom:6px}
-.note p{color:#bcb3c9;font-size:8px;line-height:1.5}
-.note small{display:block;color:#91879f;font-size:7px;margin-top:7px}
-.add{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#b96dff;color:#160d21;font-size:23px;margin:13px 3px 0 auto}
-.editor-title{font-size:19px;font-weight:800;margin:55px 0 17px}
-.editor-copy{color:#c6bdcf;font-size:11px;line-height:1.8}
-.editor-rule{height:1px;background:rgba(255,255,255,.12);margin:20px 0}
-.toolbar{display:flex;gap:13px;margin-top:100px;color:#d7c9e8;font-size:12px}
-.float-chip{position:absolute;z-index:4;right:-3px;bottom:43px;padding:13px 17px;border-radius:14px;font-size:11px;color:#f0ddff}
-section.section{padding:95px 0;border-top:1px solid rgba(255,255,255,.075)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:35px}
-.eyebrow{color:#c99aff;font-size:10px;text-transform:uppercase;letter-spacing:.19em;font-weight:800;margin-bottom:15px}
-h2{font-size:clamp(35px,5vw,58px);letter-spacing:-.065em;line-height:1.08}
-.section-head p{max-width:340px;color:var(--muted);font-size:12px;line-height:1.8}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{min-height:190px;border-radius:18px;padding:24px;transition:.25s}
-.feature:hover{transform:translateY(-6px);border-color:rgba(206,157,255,.55)}
-.feature-icon{
-  width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+
+.phone.two {
+  transform:rotate(8deg) translate(100px,25px) scale(.91);
+  z-index:1;
+}
+
+.phone-screen {
+  min-height:420px;
+  border-radius:26px;
+  overflow:hidden;
+  background:linear-gradient(160deg,#211b31,#0c0b13 75%);
+  padding:17px 13px;
+}
+
+.status {
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  color:#eee;
+  margin-bottom:20px;
+}
+
+.phone-title {
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:17px;
+}
+
+.tabs {
+  display:flex;
+  gap:7px;
+  margin-bottom:14px;
+}
+
+.tabs span {
+  padding:6px 10px;
+  border-radius:30px;
+  background:rgba(255,255,255,.07);
+  color:#cfc6dd;
+  font-size:8px;
+}
+
+.tabs span:first-child {
+  background:#a65bea;
+  color:white;
+}
+
+.note {
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.075);
+  border-radius:12px;
+  padding:12px 10px;
+  margin-bottom:9px;
+}
+
+.note strong {
+  display:block;
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.note p {
+  color:#bcb3c9;
+  font-size:8px;
+  line-height:1.5;
+}
+
+.note small {
+  display:block;
+  color:#91879f;
+  font-size:7px;
+  margin-top:7px;
+}
+
+.add {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#b96dff;
+  color:#160d21;
+  font-size:23px;
+  margin:13px 3px 0 auto;
+}
+
+.editor-title {
+  font-size:19px;
+  font-weight:800;
+  margin:55px 0 17px;
+}
+
+.editor-copy {
+  color:#c6bdcf;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.editor-rule {
+  height:1px;
+  background:rgba(255,255,255,.12);
+  margin:20px 0;
+}
+
+.toolbar {
+  display:flex;
+  gap:13px;
+  margin-top:100px;
+  color:#d7c9e8;
+  font-size:12px;
+}
+
+.float-chip {
+  position:absolute;
+  z-index:4;
+  right:-3px;
+  bottom:43px;
+  padding:13px 17px;
+  border-radius:14px;
+  font-size:11px;
+  color:#f0ddff;
+}
+
+/* SECTIONS */
+
+section.section {
+  padding:95px 0;
+  border-top:1px solid rgba(255,255,255,.075);
+}
+
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:30px;
+  margin-bottom:35px;
+}
+
+.eyebrow {
+  color:#c99aff;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.19em;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+h2 {
+  font-size:clamp(35px,5vw,58px);
+  letter-spacing:-.065em;
+  line-height:1.08;
+}
+
+.section-head p {
+  max-width:340px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* FEATURES */
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.feature {
+  min-height:190px;
+  border-radius:18px;
+  padding:24px;
+  transition:.25s;
+}
+
+.feature:hover {
+  transform:translateY(-6px);
+  border-color:rgba(206,157,255,.55);
+}
+
+.feature-icon {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
   background:linear-gradient(145deg,rgba(213,172,255,.32),rgba(144,83,205,.18));
-  border:1px solid rgba(222,190,255,.25);color:#e4c5ff;margin-bottom:23px;
+  border:1px solid rgba(222,190,255,.25);
+  color:#e4c5ff;
+  margin-bottom:23px;
 }
-.feature-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.feature h3{font-size:15px;margin-bottom:8px}
-.feature p{font-size:11px;line-height:1.8;color:var(--muted);max-width:270px}
-.preview-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
-.preview-copy p{color:var(--muted);font-size:13px;line-height:1.9;margin-top:17px;max-width:330px}
-.preview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.preview-card{padding:8px;border-radius:16px;overflow:hidden}
-.preview-card img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:10px;background:#211a30}
-.preview-card figcaption{font-size:10px;color:#cfc3dd;padding:10px 3px 3px}
-.about{text-align:center;padding:90px 0}
-.about h2{max-width:780px;margin:auto}
-.about h2 span{color:#c38aff}
-.about p{max-width:520px;margin:20px auto 0;color:var(--muted);font-size:13px;line-height:1.9}
-.download-box{padding:clamp(30px,6vw,65px);border-radius:24px;position:relative;overflow:hidden}
-.download-box:after{
-  content:"";position:absolute;width:350px;height:350px;right:-100px;top:-180px;
-  border-radius:50%;background:radial-gradient(circle,rgba(197,135,255,.32),transparent 70%);pointer-events:none
+
+.feature-icon svg {
+  width:21px;
+  height:21px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-.download-box h2{max-width:700px}
-.download-box p{color:var(--muted);font-size:13px;line-height:1.8;max-width:450px;margin:18px 0 25px}
-.download-meta{color:#9489a3;font-size:10px;margin-top:14px}
-footer{border-top:1px solid rgba(255,255,255,.1);padding:30px 0 35px}
-.footer{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.company{display:flex;align-items:center;gap:15px}
-.company-logo{width:155px;height:auto;max-height:85px}
-.company p{color:var(--muted);font-size:10px;line-height:1.7;max-width:220px}
-.footer-links{display:flex;gap:20px;color:#c7bdd2;font-size:10px}
-.copyright{color:#8f859c;font-size:9px;white-space:nowrap}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:900px){
- .hero{grid-template-columns:1fr;padding-top:65px}
- .hero-visual{min-height:490px}
- .preview-layout{grid-template-columns:1fr}
- .preview-grid{max-width:600px}
- .section-head{align-items:start;flex-direction:column}
+
+.feature h3 {
+  font-size:15px;
+  margin-bottom:8px;
 }
-@media(max-width:620px){
- .wrap{width:calc(100% - 34px)}
- header{height:70px}
- .brand{font-size:16px}
- .brand-logo{width:35px;height:35px}
- .nav-cta{display:none}
- .menu{display:block}
- .navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:22px;background:rgba(22,17,39,.97);border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:22px}
- .navlinks.open{display:flex}
- .hero{padding:65px 0 35px;gap:0}
- h1{font-size:clamp(48px,13vw,67px)}
- .hero-copy{font-size:13px}
- .hero-visual{min-height:410px;transform:scale(.88);transform-origin:top center;margin-bottom:-35px}
- .orb{width:290px;height:290px}
- .phone{width:190px}
- .phone-screen{min-height:350px;padding:14px 10px}
- .phone.one{transform:rotate(-8deg) translate(-43px,0)}
- .phone.two{transform:rotate(8deg) translate(72px,24px) scale(.9)}
- .editor-title{margin-top:40px}
- .toolbar{margin-top:70px}
- .float-chip{right:-5px;bottom:15px}
- section.section{padding:70px 0}
- .features{grid-template-columns:1fr}
- .feature{min-height:155px}
- .preview-grid{grid-template-columns:repeat(2,1fr)}
- .about{padding:65px 0}
- .download-box{padding:30px 23px}
- .footer{flex-direction:column;text-align:center}
- .company{flex-direction:column}
- .footer-links{justify-content:center;flex-wrap:wrap}
- .copyright{white-space:normal}
+
+.feature p {
+  font-size:11px;
+  line-height:1.8;
+  color:var(--muted);
+  max-width:270px;
+}
+
+/* SCREENSHOTS */
+
+.preview-layout {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:40px;
+  align-items:center;
+}
+
+.preview-copy p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-top:17px;
+  max-width:330px;
+}
+
+.preview-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+
+.preview-card {
+  padding:8px;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.preview-card img {
+  display:block;
+  width:100%;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  object-position:top;
+  border-radius:10px;
+  background:#211a30;
+}
+
+.preview-card figcaption {
+  font-size:10px;
+  color:#cfc3dd;
+  padding:10px 3px 3px;
+}
+
+/* ABOUT */
+
+.about {
+  text-align:center;
+  padding:90px 0;
+}
+
+.about h2 {
+  max-width:780px;
+  margin:auto;
+}
+
+.about h2 span {
+  color:#c38aff;
+}
+
+.about p {
+  max-width:520px;
+  margin:20px auto 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* DOWNLOAD */
+
+.download-box {
+  padding:clamp(30px,6vw,65px);
+  border-radius:24px;
+  position:relative;
+  overflow:hidden;
+}
+
+.download-box:after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  right:-100px;
+  top:-180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(197,135,255,.32),transparent 70%);
+  pointer-events:none;
+}
+
+.download-box h2 {
+  max-width:700px;
+}
+
+.download-box p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  max-width:450px;
+  margin:18px 0 25px;
+}
+
+.download-meta {
+  color:#9489a3;
+  font-size:10px;
+  margin-top:14px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:30px 0 35px;
+}
+
+.footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.company {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.company-logo {
+  width:155px;
+  height:auto;
+  flex-shrink:0;
+}
+
+.company p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  max-width:220px;
+}
+
+.footer-links {
+  display:flex;
+  gap:20px;
+  color:#c7bdd2;
+  font-size:10px;
+}
+
+.copyright {
+  color:#8f859c;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .7s,transform .7s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:65px;
+  }
+
+  .hero-visual {
+    min-height:490px;
+  }
+
+  .preview-layout {
+    grid-template-columns:1fr;
+  }
+
+  .preview-grid {
+    max-width:600px;
+  }
+
+  .section-head {
+    align-items:start;
+    flex-direction:column;
+  }
+}
+
+/* MOBILE — FIXED HERO LAYOUT */
+
+@media(max-width:620px) {
+  .wrap {
+    width:calc(100% - 34px);
+  }
+
+  header {
+    height:70px;
+  }
+
+  .brand {
+    font-size:16px;
+  }
+
+  .brand-logo {
+    width:35px;
+    height:35px;
+  }
+
+  .nav-cta {
+    display:none;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:22px;
+    background:rgba(22,17,39,.97);
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+
+  .navlinks.open {
+    display:flex;
+  }
+
+  /*
+    IMPORTANT:
+    The hero content and buttons come FIRST.
+    The phone mockups come AFTER them.
+    No overlapping or hiding of download buttons.
+  */
+
+  .hero {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    min-height:auto;
+    padding:55px 0 30px;
+  }
+
+  .hero-content {
+    position:relative;
+    z-index:5;
+    width:100%;
+  }
+
+  h1 {
+    font-size:clamp(48px,13vw,67px);
+  }
+
+  .hero-copy {
+    font-size:13px;
+  }
+
+  .hero-actions {
+    position:relative;
+    z-index:10;
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    gap:12px;
+    margin:28px 0 0;
+  }
+
+  .hero-actions .button {
+    width:100%;
+    min-height:54px;
+  }
+
+  .hero-visual {
+    position:relative;
+    display:grid;
+    width:100%;
+    min-height:380px;
+    margin:45px 0 0;
+    transform:scale(.78);
+    transform-origin:top center;
+    z-index:1;
+  }
+
+  .orb {
+    width:290px;
+    height:290px;
+  }
+
+  .phone {
+    width:190px;
+  }
+
+  .phone-screen {
+    min-height:350px;
+    padding:14px 10px;
+  }
+
+  .phone.one {
+    transform:rotate(-8deg) translate(-43px,0);
+  }
+
+  .phone.two {
+    transform:rotate(8deg) translate(72px,24px) scale(.9);
+  }
+
+  .editor-title {
+    margin-top:40px;
+  }
+
+  .toolbar {
+    margin-top:70px;
+  }
+
+  .float-chip {
+    right:-5px;
+    bottom:15px;
+  }
+
+  section.section {
+    padding:70px 0;
+  }
+
+  .features {
+    grid-template-columns:1fr;
+  }
+
+  .feature {
+    min-height:155px;
+  }
+
+  .preview-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .about {
+    padding:65px 0;
+  }
+
+  .download-box {
+    padding:30px 23px;
+  }
+
+  .footer {
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .company {
+    flex-direction:column;
+  }
+
+  .footer-links {
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .copyright {
+    white-space:normal;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- NAVIGATION -->
+
 <header>
   <div class="wrap nav">
+
     <a class="brand" href="#top" aria-label="SHEEN Notes home">
-      <!-- SHEEN Notes notebook logo, drawn directly in SVG -->
-      <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="SHEEN Notes notebook logo">
+
+      <!-- Notebook logo -->
+      <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="SHEEN Notes logo">
         <defs>
           <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#fff7e8"/><stop offset="1" stop-color="#e8d8bf"/>
+            <stop stop-color="#fff7e8"/>
+            <stop offset="1" stop-color="#e8d8bf"/>
           </linearGradient>
         </defs>
+
         <rect x="9" y="10" width="82" height="82" rx="14" fill="#080711"/>
         <path d="M25 17 Q25 12 32 12 H83 Q89 12 89 19 V83 Q89 89 82 89 H26 Q20 89 20 82 V23 Q20 17 25 17Z" fill="url(#paper)"/>
-        <path d="M20 27 H31 M20 43 H31 M20 59 H31 M20 75 H31" stroke="#b6a68d" stroke-width="2"/>
+
         <circle cx="24" cy="27" r="3.2" fill="#17131d"/>
         <circle cx="24" cy="43" r="3.2" fill="#17131d"/>
         <circle cx="24" cy="59" r="3.2" fill="#17131d"/>
         <circle cx="24" cy="75" r="3.2" fill="#17131d"/>
+
         <path d="M38 36 H77 M38 49 H77 M38 62 H69" stroke="#8d8377" stroke-width="2" stroke-linecap="round"/>
+
         <path d="M58 76 L76 54 L82 60 L64 82 L56 85Z" fill="#c18d59" stroke="#55463b" stroke-width="1.8" stroke-linejoin="round"/>
         <path d="M76 54 L80 49 L86 55 L82 60Z" fill="#f0d9b9" stroke="#55463b" stroke-width="1.5"/>
         <path d="M56 85 L64 82 L58 77Z" fill="#55463b"/>
       </svg>
+
       <span>SHEEN <b>Notes</b></span>
     </a>
 
-    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+    <nav class="navlinks" id="navlinks">
       <a href="#features">Features</a>
       <a href="#preview">Preview</a>
       <a href="#about">About</a>
@@ -265,171 +900,379 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:30px 0 35px}
 
     <div>
       <a class="button nav-cta" href="https://github.com/ratherjahanzeb/Sheen-Notes/releases/download/V1.0.1/SHEEN.Notes.apk">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/>
+        </svg>
         Download
       </a>
+
       <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
     </div>
+
   </div>
 </header>
 
 <main id="top">
+
+<!-- HERO -->
+
 <section class="hero wrap">
+
   <div class="hero-content reveal">
+
     <div class="pill">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.1L21 12l-6.8 2.9L12 22l-2.2-7.1L3 12l6.8-2.9L12 2Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="m12 2 2.2 7.1L21 12l-6.8 2.9L12 22l-2.2-7.1L3 12l6.8-2.9L12 2Z"/>
+      </svg>
       A modern notes app
     </div>
-    <h1>A beautiful home for your <span class="gradient-text">thoughts.</span></h1>
-    <p class="hero-copy">Write, organise and revisit your ideas in a clean, simple and elegant space. A thoughtful notes experience designed to stay out of your way.</p>
+
+    <h1>
+      A beautiful home for your
+      <span class="gradient-text">thoughts.</span>
+    </h1>
+
+    <p class="hero-copy">
+      Write, organise and revisit your ideas in a clean, simple and elegant space. A thoughtful notes experience designed to stay out of your way.
+    </p>
+
     <div class="hero-actions">
+
       <a class="button" href="https://github.com/ratherjahanzeb/Sheen-Notes/releases/download/V1.0.1/SHEEN.Notes.apk">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/>
+        </svg>
         Download app
       </a>
+
       <a class="button secondary" href="https://github.com/ratherjahanzeb/Sheen-Notes">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.7c3.3-.4 6.7-1.6 6.7-7.2a5.6 5.6 0 0 0-1.5-3.9 5.2 5.2 0 0 0-.1-3.9S18.8 0 15 2.7a13.5 13.5 0 0 0-7 0C4.2 0 2 1.4 2 1.4a5.2 5.2 0 0 0-.1 3.9A5.6 5.6 0 0 0 .4 9.2c0 5.6 3.4 6.8 6.7 7.2a3.4 3.4 0 0 0-1 2.7V22"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/>
+        </svg>
         GitHub
       </a>
+
     </div>
+
   </div>
+
+  <!-- Phone mockups: always below the buttons on mobile -->
 
   <div class="hero-visual reveal">
+
     <div class="orb"></div>
+
     <div class="phone one">
       <div class="phone-screen">
-        <div class="status"><span>10:24</span><span>● ◔ ▰</span></div>
+
+        <div class="status">
+          <span>10:24</span>
+          <span>● ◔ ▰</span>
+        </div>
+
         <div class="phone-title">SHEEN Notes</div>
-        <div class="tabs"><span>All</span><span>Pinned</span><span>Archive</span></div>
-        <div class="note"><strong>Project Ideas　✦</strong><p>Music app fork, UI concepts, features...</p><small>Today, 10:12 AM</small></div>
-        <div class="note"><strong>To Do</strong><p>☑ Finish UI<br>□ Upload build</p><small>Today, 9:40 AM</small></div>
-        <div class="note"><strong>Random Thoughts</strong><p>Some ideas, references and notes...</p><small>Yesterday, 11:28 PM</small></div>
+
+        <div class="tabs">
+          <span>All</span>
+          <span>Pinned</span>
+          <span>Archive</span>
+        </div>
+
+        <div class="note">
+          <strong>Project Ideas ✦</strong>
+          <p>Music app fork, UI concepts, features...</p>
+          <small>Today, 10:12 AM</small>
+        </div>
+
+        <div class="note">
+          <strong>To Do</strong>
+          <p>☑ Finish UI<br>□ Upload build</p>
+          <small>Today, 9:40 AM</small>
+        </div>
+
+        <div class="note">
+          <strong>Random Thoughts</strong>
+          <p>Some ideas, references and notes...</p>
+          <small>Yesterday, 11:28 PM</small>
+        </div>
+
         <div class="add">+</div>
+
       </div>
     </div>
+
     <div class="phone two">
       <div class="phone-screen">
-        <div class="status"><span>10:24</span><span>● ◔ ▰</span></div>
+
+        <div class="status">
+          <span>10:24</span>
+          <span>● ◔ ▰</span>
+        </div>
+
         <div class="editor-title">A quiet space.</div>
+
         <div style="height:2px;width:35px;background:#bd79ff;margin-bottom:20px"></div>
-        <p class="editor-copy">A minimal note app for capturing thoughts, ideas and everything in between.</p>
+
+        <p class="editor-copy">
+          A minimal note app for capturing thoughts, ideas and everything in between.
+        </p>
+
         <div class="editor-rule"></div>
-        <p class="editor-copy">Give your ideas somewhere to stay. Somewhere simple, peaceful and entirely yours.</p>
-        <div class="toolbar"><b>B</b><i>I</i><u>U</u><span>☷</span><span>▧</span></div>
+
+        <p class="editor-copy">
+          Give your ideas somewhere to stay. Somewhere simple, peaceful and entirely yours.
+        </p>
+
+        <div class="toolbar">
+          <b>B</b>
+          <i>I</i>
+          <u>U</u>
+          <span>☷</span>
+          <span>▧</span>
+        </div>
+
       </div>
     </div>
-    <div class="float-chip glass">✧ &nbsp; Your ideas, beautifully kept</div>
+
+    <div class="float-chip glass">
+      ✧ &nbsp; Your ideas, beautifully kept
+    </div>
+
   </div>
+
 </section>
 
+<!-- FEATURES -->
+
 <section class="section" id="features">
+
   <div class="wrap">
+
     <div class="section-head reveal">
-      <div><div class="eyebrow">Made for your everyday</div><h2>Simple tools.<br>Room for big ideas.</h2></div>
-      <p>Everything you need to capture, organise and return to your thoughts — wrapped in a calm, considered interface.</p>
+      <div>
+        <div class="eyebrow">Made for your everyday</div>
+        <h2>Simple tools.<br>Room for big ideas.</h2>
+      </div>
+
+      <p>
+        Everything you need to capture, organise and return to your thoughts — wrapped in a calm, considered interface.
+      </p>
     </div>
 
     <div class="features">
+
       <article class="feature glass reveal">
-        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/><path d="M13 5 19 11"/></svg></div>
-        <h3>Effortless writing</h3><p>A clean and comfortable editor to capture your ideas, anytime.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/>
+          </svg>
+        </div>
+        <h3>Effortless writing</h3>
+        <p>A clean and comfortable editor to capture your ideas, anytime.</p>
       </article>
 
       <article class="feature glass reveal">
-        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="18" cy="19" r="2"/></svg></div>
-        <h3>Stay organised</h3><p>Keep your notes in order with a simple, intuitive layout.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5h16M4 12h16M4 19h10"/>
+            <circle cx="18" cy="19" r="2"/>
+          </svg>
+        </div>
+        <h3>Stay organised</h3>
+        <p>Keep your notes in order with a simple, intuitive layout.</p>
       </article>
 
       <article class="feature glass reveal">
-        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></svg></div>
-        <h3>Beautiful themes</h3><p>A thoughtfully designed interface with light and dark modes.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/>
+            <path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/>
+          </svg>
+        </div>
+        <h3>Beautiful themes</h3>
+        <p>A thoughtfully designed interface with light and dark modes.</p>
       </article>
 
       <article class="feature glass reveal">
-        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div>
-        <h3>Rich text</h3><p>Give your notes structure with rich-text formatting.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
+          </svg>
+        </div>
+        <h3>Rich text</h3>
+        <p>Give your notes structure with rich-text formatting.</p>
       </article>
 
       <article class="feature glass reveal">
-        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="m5 5 14 14M19 5 5 19"/></svg></div>
-        <h3>Offline by nature</h3><p>Your notes stay on your device and remain available offline.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v18M3 12h18"/>
+            <path d="m5 5 14 14M19 5 5 19"/>
+          </svg>
+        </div>
+        <h3>Offline by nature</h3>
+        <p>Your notes stay on your device and remain available offline.</p>
       </article>
 
       <article class="feature glass reveal">
-        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></div>
-        <h3>Made with intention</h3><p>A distinctive visual identity inspired by the quiet beauty of Kashmir.</p>
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/>
+          </svg>
+        </div>
+        <h3>Made with intention</h3>
+        <p>A distinctive visual identity inspired by the quiet beauty of Kashmir.</p>
       </article>
+
     </div>
+
   </div>
+
 </section>
 
+<!-- APP PREVIEW -->
+
 <section class="section" id="preview">
+
   <div class="wrap preview-layout">
+
     <div class="preview-copy reveal">
       <div class="eyebrow">App preview</div>
       <h2>Take a closer look.</h2>
-      <p>Explore the actual SHEEN Notes app screens and discover a writing experience designed for Android.</p>
-      <a class="button secondary" style="margin-top:23px" href="https://github.com/ratherjahanzeb/Sheen-Notes">View project ↗</a>
+
+      <p>
+        Explore the actual SHEEN Notes app screens and discover a writing experience designed for Android.
+      </p>
+
+      <a class="button secondary" style="margin-top:23px" href="https://github.com/ratherjahanzeb/Sheen-Notes">
+        View project ↗
+      </a>
     </div>
 
     <div class="preview-grid">
+
       <figure class="preview-card glass reveal">
-        <img src="https://github.com/user-attachments/assets/afec8c05-6c79-4427-80cb-5b0cc87cf043" alt="SHEEN Notes app screenshot 1" loading="lazy">
+        <img src="https://github.com/user-attachments/assets/afec8c05-6c79-4427-80cb-5b0cc87cf043" alt="SHEEN Notes screenshot 1" loading="lazy">
         <figcaption>Your notes</figcaption>
       </figure>
+
       <figure class="preview-card glass reveal">
-        <img src="https://github.com/user-attachments/assets/7bb9357d-6603-4d42-8356-03a4b60e44f1" alt="SHEEN Notes app screenshot 2" loading="lazy">
+        <img src="https://github.com/user-attachments/assets/7bb9357d-6603-4d42-8356-03a4b60e44f1" alt="SHEEN Notes screenshot 2" loading="lazy">
         <figcaption>Organise ideas</figcaption>
       </figure>
+
       <figure class="preview-card glass reveal">
-        <img src="https://github.com/user-attachments/assets/aab6a65a-5937-4112-929e-46e52953a290" alt="SHEEN Notes app screenshot 3" loading="lazy">
+        <img src="https://github.com/user-attachments/assets/aab6a65a-5937-4112-929e-46e52953a290" alt="SHEEN Notes screenshot 3" loading="lazy">
         <figcaption>Write freely</figcaption>
       </figure>
+
       <figure class="preview-card glass reveal">
-        <img src="https://github.com/user-attachments/assets/1f7862d5-23a3-4c0b-ac2a-b9bc0bba6e34" alt="SHEEN Notes app screenshot 4" loading="lazy">
+        <img src="https://github.com/user-attachments/assets/1f7862d5-23a3-4c0b-ac2a-b9bc0bba6e34" alt="SHEEN Notes screenshot 4" loading="lazy">
         <figcaption>Make it yours</figcaption>
       </figure>
+
     </div>
+
   </div>
+
 </section>
+
+<!-- ABOUT -->
 
 <section class="about" id="about">
+
   <div class="wrap reveal">
+
     <div class="eyebrow">The idea behind SHEEN</div>
-    <h2>A calmer digital space for <span>everything on your mind.</span></h2>
-    <p>SHEEN Notes is made with a simple belief: technology should make room for your thoughts, not compete with them.</p>
+
+    <h2>
+      A calmer digital space for
+      <span>everything on your mind.</span>
+    </h2>
+
+    <p>
+      SHEEN Notes is made with a simple belief: technology should make room for your thoughts, not compete with them.
+    </p>
+
   </div>
+
 </section>
+
+<!-- DOWNLOAD -->
 
 <section class="section" id="download">
+
   <div class="wrap">
+
     <div class="download-box glass reveal">
+
       <div class="eyebrow">Your thoughts are waiting</div>
-      <h2>Give your ideas a beautiful <span class="gradient-text">home.</span></h2>
-      <p>Download SHEEN Notes for Android and make a little more room for the things worth remembering.</p>
+
+      <h2>
+        Give your ideas a beautiful
+        <span class="gradient-text">home.</span>
+      </h2>
+
+      <p>
+        Download SHEEN Notes for Android and make a little more room for the things worth remembering.
+      </p>
+
       <a class="button" href="https://github.com/ratherjahanzeb/Sheen-Notes/releases/download/V1.0.1/SHEEN.Notes.apk">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/>
+        </svg>
         Download for Android
       </a>
-      <div class="download-meta">Android · Version 1.0.1 · APK</div>
+
+      <div class="download-meta">
+        Android · Version 1.0.1 · APK
+      </div>
+
     </div>
+
   </div>
+
 </section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   <div class="wrap footer">
+
     <div class="company">
-      <!-- SHEEN company wordmark, included inline so no image upload is needed -->
-      <svg class="company-logo" viewBox="0 0 330 145" role="img" aria-label="SHEEN SOMONELESE company logo">
+
+      <!-- SHEEN company logo -->
+      <svg class="company-logo" viewBox="0 0 340 145" role="img" aria-label="SHEEN SOMONELESE company logo">
+
+        <text x="4" y="96"
+          fill="#f7f3ff"
+          font-family="Arial,sans-serif"
+          font-size="72"
+          font-weight="900"
+          letter-spacing="-5">SHEEN</text>
+
         <g fill="none" stroke="#ff493d" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M137 10 C105 35 110 83 143 105 C167 121 188 88 173 55 C159 24 132 28 122 59 C108 101 167 137 190 105 C210 77 175 27 149 36 C123 45 132 109 160 113 C192 117 212 60 183 37 C159 18 128 51 141 86"/>
           <path d="M124 84 C91 105 121 132 151 111 C178 91 205 54 190 33"/>
         </g>
-        <text x="4" y="96" fill="#f7f3ff" font-family="Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="-5">SHEEN</text>
-        <text x="174" y="125" fill="#f7f3ff" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">SOMONELESE</text>
+
+        <text x="174" y="125"
+          fill="#f7f3ff"
+          font-family="Arial,sans-serif"
+          font-size="16"
+          font-weight="700"
+          letter-spacing="1.4">SOMONELESE</text>
+
       </svg>
-      <p>SHEEN Notes is a product by SHEEN SOMONELESE.<br>Thoughtful apps for a simpler digital life.</p>
+
+      <p>
+        SHEEN Notes is a product by SHEEN SOMONELESE.
+        <br>Thoughtful apps for a simpler digital life.
+      </p>
+
     </div>
 
     <div class="footer-links">
@@ -438,38 +1281,45 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:30px 0 35px}
       <a href="#about">About</a>
     </div>
 
-    <div class="copyright">© <span id="year"></span> SHEEN SOMONELESE.</div>
+    <div class="copyright">
+      © <span id="year"></span> SHEEN SOMONELESE.
+    </div>
+
   </div>
+
 </footer>
 
 <script>
-const menu=document.getElementById("menu");
-const links=document.getElementById("navlinks");
+const menu = document.getElementById("menu");
+const links = document.getElementById("navlinks");
 
-menu.addEventListener("click",()=>{
+menu.addEventListener("click", () => {
   links.classList.toggle("open");
-  menu.textContent=links.classList.contains("open")?"×":"☰";
+  menu.textContent = links.classList.contains("open") ? "×" : "☰";
 });
 
-links.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
+links.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
     links.classList.remove("open");
-    menu.textContent="☰";
+    menu.textContent = "☰";
   });
 });
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     }
   });
-},{threshold:.12});
+}, { threshold: .12 });
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
 </script>
+
 </body>
 </html>
