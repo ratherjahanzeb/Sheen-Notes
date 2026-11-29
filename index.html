@@ -12,6 +12,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+
+/* FIX: Mobile hero section overlap */
+@media (max-width: 620px) {
+  .hero-content {
+    position: relative;
+    z-index: 5;
+  }
+
+  .hero-actions {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 25px;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    min-height: 410px;
+    transform: scale(0.82);
+    transform-origin: top center;
+    margin-top: 55px;
+    margin-bottom: 0;
+  }
+}
 <style>
 :root {
   --bg:#100d1d;
