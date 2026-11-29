@@ -1,4 +1,12 @@
+<div align="center">
 
+<img src="./sheen-notes-logo.png" width="130" alt="SHEEN Notes Logo">
+
+# SHEEN Notes
+
+### A beautiful home for your thoughts.
+
+</div>
 <div align="center">
 
 # ✦ SHEEN Notes
