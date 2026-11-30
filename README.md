@@ -156,7 +156,7 @@ Get the latest available release.
 
 **SHEEN Notes is a product by SHEEN SOMONELESE.**
 
-[Official Website](https://ratherjahanzeb.github.io/Sheen-Notes/) · [GitHub Repository](https://github.com/ratherjahanzeb/Sheen-Notes)
+[Official Website](https://neverleft17.github.io/Sheen-Notes/) · [GitHub Repository](https://github.com/ratherjahanzeb/Sheen-Notes)
 
 <br>
 
